@@ -39,13 +39,13 @@ set(charset_SRCS
 set(DYLIB_COMPAT_VERSION "7.0.0")
 set(DYLIB_CURRENT_VERSION "7.0.0")
 set(DYLIB_INSTALL_NAME "/usr/lib/libiconv.2.dylib")
-add_darling_library(iconv SHARED ${iconv_SRCS})
+add_osxie_library(iconv SHARED ${iconv_SRCS})
 make_fat(iconv)
 target_link_libraries(iconv PRIVATE system)
 set_target_properties(iconv PROPERTIES OUTPUT_NAME "iconv.2")
-InstallSymlink("libiconv.2.dylib" "${CMAKE_INSTALL_PREFIX}/libexec/darling/usr/lib/libiconv.dylib")
+InstallSymlink("libiconv.2.dylib" "${CMAKE_INSTALL_PREFIX}/libexec/osxie/usr/lib/libiconv.dylib")
 
-install(TARGETS iconv DESTINATION libexec/darling/usr/lib)
+install(TARGETS iconv DESTINATION libexec/osxie/usr/lib)
 
 target_compile_definitions(iconv PRIVATE
 	BUILDING_LIBICONV
@@ -60,13 +60,13 @@ set_property(TARGET iconv APPEND_STRING PROPERTY LINK_FLAGS
 set(DYLIB_COMPAT_VERSION "2.0.0")
 set(DYLIB_CURRENT_VERSION "2.0.0")
 set(DYLIB_INSTALL_NAME "/usr/lib/libcharset.1.dylib")
-add_darling_library(charset SHARED ${charset_SRCS})
+add_osxie_library(charset SHARED ${charset_SRCS})
 make_fat(charset)
 target_link_libraries(charset PRIVATE system)
 set_target_properties(charset PROPERTIES OUTPUT_NAME "charset.1")
-InstallSymlink("libcharset.1.dylib" "${CMAKE_INSTALL_PREFIX}/libexec/darling/usr/lib/libcharset.dylib")
+InstallSymlink("libcharset.1.dylib" "${CMAKE_INSTALL_PREFIX}/libexec/osxie/usr/lib/libcharset.dylib")
 
-install(TARGETS charset DESTINATION libexec/darling/usr/lib)
+install(TARGETS charset DESTINATION libexec/osxie/usr/lib)
 
 target_compile_definitions(charset PRIVATE
 	BUILDING_LIBCHARSET
@@ -76,4 +76,4 @@ target_compile_definitions(charset PRIVATE
 
 target_link_libraries(iconv PRIVATE charset)
 
-install(FILES libiconv/lib/charset.alias DESTINATION libexec/darling/usr/lib)
+install(FILES libiconv/lib/charset.alias DESTINATION libexec/osxie/usr/lib)
